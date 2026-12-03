@@ -170,7 +170,7 @@
     <canvas id="canvas" width="480" height="360" style="position: absolute; top: 0; left: 0;"></canvas>
   </div>
   <div id="estado">Esperando inicio...</div>
-  <div id="pantallaInicio"><h2>👋 Toca para comenzar V11</h2></div>
+  <div id="pantallaInicio"><h2>👋 Toca para comenzar V12</h2></div>
 
   <!-- 🔷 MÓDULO 3: TECLADO POR BLOQUES -->
   <textarea id="pantallaTexto" readonly></textarea>
@@ -183,9 +183,8 @@
   <!-- 🔵 Bloque azul actualizado -->
   <div id="bloque-azul" class="bloque">
     <button class="tecla azul"> </button>
-    <button class="tecla azul">signo</button>
-    <button class="tecla azul">ayuda</button>
     <button class="tecla azul">borrar</button>
+    <button class="tecla azul">signo</button>
     <button class="tecla azul">enter</button>
     <button class="tecla azul">pausa</button>
     <button class="tecla azul">numero</button>
@@ -571,7 +570,7 @@
       }, 3000);
     }
 
-    function mostrarTextoManual(texto) {
+    /*function mostrarTextoManual(texto) {
       const dialog = document.createElement("div");
       dialog.style.position = "fixed";
       dialog.style.left = "50%";
@@ -609,7 +608,7 @@
 
       document.body.appendChild(dialog);
       ta.select();
-    }
+    }*/
 
     function borrarTodo() {
       if (confirm("¿Deseas borrar todo el texto?")) {
@@ -847,18 +846,18 @@
       cursorActivo = null;
       teclasActuales = [];
     }
-    function mostrarAyuda() {
-      const ayudaTexto = "Necesito Ayuda";
-      reproducirPalabra(ayudaTexto);
-      esperar(500);
-      reproducirPalabra(ayudaTexto);
-      esperar(500);
-      reproducirPalabra(ayudaTexto);
-      esperar(500);
-      mostrarTextoManual(ayudaTexto);       
+    //function mostrarAyuda() {
+    //  const ayudaTexto = "Necesito Ayuda";
+    //  reproducirPalabra(ayudaTexto);
+    //  esperar(500);
+    //  reproducirPalabra(ayudaTexto);
+    //  esperar(500);
+    //  reproducirPalabra(ayudaTexto);
+    //  esperar(500);
+    //  mostrarTextoManual(ayudaTexto);       
       //alert(ayudaTexto);
      
-    }
+    //}
 
     
     //Inicio recorrer el bloque rojo
@@ -890,7 +889,7 @@
 
     //Inicio recorrer el bloque azul
     async function recorrerBloqueAzul(modelo) {
-      await recorrerLetrasDelBloque(modelo, [' ','signo', 'ayuda','borrar','enter','pausa','numero','emojis'], "bloque-azul");
+      await recorrerLetrasDelBloque(modelo, [' ','borrar','signo','enter','pausa','numero','emojis'], "bloque-azul");
     }
     
     //fin recorrer el bloque azul
@@ -1007,9 +1006,9 @@
             case 'leer':
               leerTextoCompleto(); // Asegúrate de tener esta función definida
               break;
-            case 'ayuda':
-              mostrarAyuda(); // Asegúrate de tener esta función definida
-              break;
+            //case 'ayuda':
+            //  mostrarAyuda(); // Asegúrate de tener esta función definida
+            //  break;
             case 'pausa':
               await activarPausa(); // Asegúrate de tener esta función definida
               break;
